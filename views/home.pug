@@ -10,4 +10,6 @@ html
             each albumn in data
                 .card 
                     h2.card__name #{album.properties.name} 
-                    p.card__email #{album.properties.artist}
+                    p.card__artist #{album.properties.artist}
+                    p.card__release_year #{album.properties.release_year}
+                    p.card__genre #{album.properties.genre}

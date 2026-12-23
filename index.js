@@ -9,10 +9,23 @@ app.use(express.json());
 
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = 'pat-na2-c35d0cdd-330f-4e48-b352-35f609877580';
-
+const albumProperties = "name,artist,release_year,genre";   
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
-// * Code for Route 1 goes here
+app.get('/', async (req, res) => {
+    const albumObjectData = `https://api.hubspot.com/crm/v3/objects/2-274036854?properties=${albumProperties}`;
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    }
+    try {
+        const resp = await axios.get(albumObjectData, { headers });
+        const data = resp.data.results;
+        res.render('home', { title: 'Album Object Data | HubSpot APIs', data });
+    } catch (error) {
+        console.error(error);
+    }
+});
 
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 
@@ -68,18 +81,3 @@ app.post('/update', async (req, res) => {
 
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
-
-app.get('/', async (req, res) => {
-    const albumObjectData = 'https://api.hubspot.com/crm/v3/objects/2-274036854';
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    }
-    try {
-        const resp = await axios.get(albumObjectData, { headers });
-        const data = resp.data.results;
-        res.render('home', { title: 'Album Object Data | HubSpot APIs', data });
-    } catch (error) {
-        console.error(error);
-    }
-});
