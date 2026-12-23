@@ -10,26 +10,6 @@ h1 {
     margin: 1rem;
 }
 
-.cards {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-}
-
-.card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
-}
-
-.card__email {
-    font-size: 1rem;
-}
-
 .form-wrapper {
     font-size: 18px;
     max-width: 768px;
@@ -46,13 +26,67 @@ label, input {
     font-size: inherit;
 }
 
-input[type="text"] {
-    padding: .25rem;
+input[type="text"], select {
+    width: 100%;
+    padding: .5rem;
+    margin-bottom: .75rem;
+    border: solid 1px lightgrey;
+    border-radius: 6px;
+    background-color: white;
 }
 
-input[type="submit"] {
+input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: grey;
+    box-shadow: 0 0 0 2px #eef4ff;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="submit"], button {
     background-color: lightgrey;
     border: none;
-    padding: .375rem 1rem;
+    border-radius: 6px;
+    padding: .5rem 1.25rem;
     margin-top: 10px;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover, button:hover {
+    background-color: grey;
+    color: white;
+}
+
+a {
+    display: inline-block;
+    margin: 0 1rem 1rem;
+}
+
+table {
+    width: calc(100% - 2rem);
+    margin: 0 1rem 2rem;
+    border-collapse: collapse;
+    box-shadow: 3px 2px 6px lightgrey;
+}
+
+th, td {
+    padding: .75rem 1rem;
+    text-align: left;
+    border-bottom: solid 1px lightgrey;
+}
+
+thead th {
+    background-color: #f0f0f0;
+    border-bottom: solid 2px grey;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+tbody tr:hover {
+    background-color: #eef4ff;
 }

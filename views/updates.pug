@@ -4,18 +4,21 @@ html
         title= `${title}`
         meta(name="viewport" content="width=device-width, initial-scale=1")
         link(rel="stylesheet", href="/css/style.css")
-    body    
+    body 
+    - const genres = ['Rock', 'Alternative', 'Country', 'Hip Hop', 'Rap', 'Oldies', 'Classic Rock', 'Other']   
         h1 Create Album
-        form(method="post", action="/update-cobj")
+        form(method="post", action="/update-cobj").form-wrapper
            
                 label(for="name") Name:
                 input(type="text", id="name", name="name")
                 label(for="artist") Artist:
                 input(type="text", id="artist", name="artist")
                 label(for="release_year") Release Year:
-                input(type="text", id="release_year", name="release_year")
+                input(type="number", id="release_year", name="release_year", min="1900", max="2100")
                 label(for="genre") Genre:
-                input(type="text", id="genre", name="genre")
+                select(id="genre", name="genre")
+                    each genre in genres
+                        option(value=genre)= genre
                 button(type="submit")= 'Create'
 
         a(href="/") Return to the homepage
