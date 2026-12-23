@@ -1,0 +1,25 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Album Table
+        a(href="/update-cobj") Add/Update this table 
+
+table
+    thead
+        tr
+            th Name
+            th Artist
+            th Release Year
+            th Genre
+    tbody
+        each album in data
+            tr
+                td #{album.properties.name}
+                td #{album.properties.artist}
+                td #{album.properties.release_year}
+                td #{album.properties.genre}
+

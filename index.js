@@ -21,7 +21,7 @@ app.get('/', async (req, res) => {
     try {
         const resp = await axios.get(albumObjectData, { headers });
         const data = resp.data.results;
-        res.render('home', { title: 'Album Object Data | HubSpot APIs', data });
+        res.render('homepage', { title: 'Album Object Data | HubSpot APIs', data });
     } catch (error) {
         console.error(error);
     }
@@ -29,8 +29,8 @@ app.get('/', async (req, res) => {
 
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 
-app.get('/updates', (req, res) => {
-    res.render('updates', { title: 'Create Album | HubSpot APIs' });
+app.get('/update-cobj', (req, res) => {
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
 });
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
