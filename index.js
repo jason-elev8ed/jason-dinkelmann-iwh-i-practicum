@@ -24,7 +24,6 @@ const PRIVATE_APP_ACCESS = 'pat-na2-c35d0cdd-330f-4e48-b352-35f609877580';
 
 /** 
 * * This is sample code to give you a reference for how you should structure your calls. 
-
 * * App.get sample
 app.get('/contacts', async (req, res) => {
     const contacts = 'https://api.hubspot.com/crm/v3/objects/contacts';
@@ -69,3 +68,18 @@ app.post('/update', async (req, res) => {
 
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
+
+app.get('/', async (req, res) => {
+    const albumObjectData = 'https://api.hubspot.com/crm/v3/objects/2-274036854';
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    }
+    try {
+        const resp = await axios.get(albumObjectData, { headers });
+        const data = resp.data.results;
+        res.render('home', { title: 'Album Object Data | HubSpot APIs', data });
+    } catch (error) {
+        console.error(error);
+    }
+});
