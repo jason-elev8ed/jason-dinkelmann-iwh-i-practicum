@@ -26,7 +26,7 @@ label, input {
     font-size: inherit;
 }
 
-input[type="text"], select {
+input[type="text"], input[type="number"], select {
     width: 100%;
     padding: .5rem;
     margin-bottom: .75rem;
@@ -35,7 +35,7 @@ input[type="text"], select {
     background-color: white;
 }
 
-input[type="text"]:focus, select:focus {
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
     outline: none;
     border-color: grey;
     box-shadow: 0 0 0 2px #eef4ff;
