@@ -1,0 +1,21 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 'Create Album'
+        form(method="post", action="/update-cobj")
+           
+                label(for="name") Name:
+                input(type="text", id="name", name="name")
+                label(for="artist") Artist:
+                input(type="text", id="artist", name="artist")
+                label(for="release_year") Release Year:
+                input(type="text", id="release_year", name="release_year")
+                label(for="genre") Genre:
+                input(type="text", id="genre", name="genre")
+                button(type="submit")= 'Create'
+
+        a(href="/") Back to Albums
