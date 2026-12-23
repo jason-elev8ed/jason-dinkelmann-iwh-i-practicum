@@ -5,9 +5,9 @@ html
         meta(name="viewport" content="width=device-width, initial-scale=1")
         link(rel="stylesheet", href="/css/style.css")
     body    
-        h1 Contacts
+        h1 Albums
         .cards 
-            each albumn in data
+            each album in data
                 .card 
                     h2.card__name #{album.properties.name} 
                     p.card__artist #{album.properties.artist}
